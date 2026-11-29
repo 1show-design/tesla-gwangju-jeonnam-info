@@ -24,9 +24,11 @@
     return n ? clean(n.textContent, 30) : "";
   }
   // 정보실 카드 이름은 위쪽 아이콘에 적힌 짧은 이름을 씁니다 (예: 센터 가격표)
+  // 타일이 없는 카드는 전에 쓰던 이름 그대로 (26.11.29 배치에서 맛집 타일을 맛집 지도 줄로 합쳤습니다)
+  var CARD_NAME = { food: "맛집" };
   function cardName(card) {
     var tile = card.id && document.querySelector('.info-tiles a[data-open="' + card.id + '"]');
-    return (tile && textOf(tile, "strong")) || textOf(card, "summary b, summary strong") || card.id;
+    return (tile && textOf(tile, "strong")) || CARD_NAME[card.id] || textOf(card, "summary b, summary strong") || card.id;
   }
   // 누른 것이 어느 구역에 있는지
   function where(el) {
@@ -47,6 +49,7 @@
     if (el.hasAttribute("data-copy")) return "닉네임 복사";
     if (el.hasAttribute("data-share")) return "가게 소개 링크 보내기";
     if (el.classList.contains("hw-toggle")) return "할로윈 모드 바꾸기";
+    if (el.classList.contains("xm-toggle")) return "산타 모드 바꾸기";
     var svc = el.closest(".svc");
     if (svc) return textOf(svc, "h3") || clean(el.textContent, 30);
     if (el.tagName === "BUTTON" && el.firstChild && el.firstChild.nodeType === 3) return clean(el.firstChild.textContent, 30);
