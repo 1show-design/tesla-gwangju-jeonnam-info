@@ -14,6 +14,8 @@
   var PAGE = { "links.html": "나눈 정보", "shops.html": "회원 가게", "drivelog.html": "장거리 경로" };
   var page = PAGE[location.pathname.split("/").pop()] || "정보실";
   var SECTION = { top: "첫 화면", apps: "오너 서비스", info: "정보실", quick: "꼭 지킬 규칙", rules: "전체 규칙", process: "처리 절차", contact: "참여 문의" };
+  // 나눈 정보 쪽은 칸 id가 첫 쪽과 겹쳐서(apps) 따로 씁니다 (26.12.13)
+  if (page === "나눈 정보") SECTION = { sw: "소프트웨어·FSD", policy: "제도·할인", sc: "수퍼차저", charge: "일반 충전소", tips: "충전 상식", apps: "앱·도구", doc: "공식 문서·부품", shop: "정비·세차 업체", place: "맛집·나들이", comm: "카페·정리글" };
 
   function clean(t, max) {
     t = (t || "").replace(/[↗→]/g, "").replace(/\d[\d\- ]{7,}\d/g, "").replace(/\s+/g, " ").trim(); // 전화번호는 빼고 보냅니다
@@ -38,6 +40,7 @@
     if (card) return cardName(card);
     var svc = el.closest(".svc");
     if (svc) return "오너 서비스";
+    if (el.closest(".topic-chips, .h2info-chips")) return "주제 바로가기";
     var sec = el.closest("section[id]");
     if (sec) return SECTION[sec.id] || sec.id;
     if (el.closest("header, nav")) return "위 메뉴";
@@ -46,6 +49,8 @@
   // 누른 것의 이름
   function nameOf(el) {
     if (el.dataset.shop) return clean(el.dataset.shop, 30);
+    if (el.dataset.name) return clean(el.dataset.name, 30); // 한 카드에 단추가 둘일 때 (26.12.13)
+    if (el.closest(".topic-chips") && el.firstChild && el.firstChild.nodeType === 3) return clean(el.firstChild.textContent, 30); // 개수는 빼고
     if (el.hasAttribute("data-copy")) return "닉네임 복사";
     if (el.hasAttribute("data-share")) return "가게 소개 링크 보내기";
     if (el.classList.contains("hw-toggle")) return "할로윈 모드 바꾸기";

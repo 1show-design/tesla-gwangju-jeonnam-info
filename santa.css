@@ -495,3 +495,25 @@ footer p { margin: 0; }
   .hero2-lead { margin-top: .6rem; font-size: .94rem; }
   .h2-cols { margin-top: 1.1rem; }
 }
+
+/* 26.12.13 편성: 테슬라고 카드, 두 번째 단추, 12월 새 맛집 목록, 정보 쪽 주제 칩과 「새로」 표시 */
+.svc-f { background: linear-gradient(150deg, #7b3fa0, #2a1240); }
+.svc-go2 { margin-top: 8px; background: transparent; border: 1.5px solid rgba(255,255,255,.5); color: #fff; }
+.newfood { margin: .8rem 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.newfood li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: .7rem; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.newfood em { grid-row: span 2; color: var(--muted); font-size: .74rem; font-style: normal; font-weight: 700; line-height: 1.35; }
+.newfood a { display: flex; align-items: center; min-height: 36px; font-weight: 900; text-decoration-color: var(--red); text-underline-offset: 3px; }
+.newfood span { color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 8px; max-width: 800px; margin-top: 1.2rem; }
+.topic-chips a { display: inline-flex; align-items: center; gap: .35rem; min-height: 38px; padding: 0 14px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; color: #fff; font-size: .86rem; font-weight: 800; text-decoration: none; }
+.topic-chips a b { color: #ff6b6b; font-size: .78rem; }
+.topic-chips a:hover, .topic-chips a:focus-visible { border-color: #ff6b6b; }
+.guide-section[id] { scroll-margin-top: 76px; }
+.new-tag { margin-left: .15rem; color: var(--red); font-size: .72rem; font-style: normal; font-weight: 900; }
+@media (max-width: 560px) {
+  .source-list li { margin: .95rem 0; }
+  .newfood li { grid-template-columns: 1fr; padding: .55rem 0; }
+  .newfood em { grid-row: auto; }
+  .newfood a { min-height: 32px; }
+  .topic-chips a { min-height: 40px; padding: 0 12px; font-size: .82rem; }
+}

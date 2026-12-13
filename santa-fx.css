@@ -91,8 +91,9 @@ html.xm .food-lists a:hover { border-color: var(--xm-red); box-shadow: 0 0 18px 
 
 /* 첫 화면 맛집 줄 */
 .h2food-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 14px 76px; }
-.h2food-chips a { padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: .8rem; font-weight: 800; text-decoration: none; }
+.h2food-chips a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-size: .8rem; font-weight: 800; text-decoration: none; }
 .h2food-chips a::after { content: " ↗"; color: var(--red); }
+.h2info-chips a::after { content: " →"; }
 html.xm .h2food-chips a { background: #18224a; border-color: rgba(255,107,107,.35); color: #ffd0d3; }
 html.xm .h2food-chips a:hover { border-color: var(--xm-red); box-shadow: 0 0 12px rgba(255,107,107,.3); }
 html.xm .h2row-food .h2i-red { box-shadow: 0 0 16px rgba(255,107,107,.55); }
